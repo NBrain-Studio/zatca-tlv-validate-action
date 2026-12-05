@@ -1,0 +1,28 @@
+name: 'NBrain Saudi ZATCA TLV & UAE TRN Validator'
+description: 'Zero-dependency GitHub Action validating Saudi ZATCA Phase 1/2 Base64 TLV QR payloads and UAE 15-digit FTA TRNs in CI/CD.'
+author: 'NBrain Unified Ecosystem (nbra.in) & Eng. Nadeem Mohamed Badr El-Din'
+branding:
+  icon: 'shield'
+  color: 'orange'
+inputs:
+  payload:
+    description: 'Base64-encoded Saudi ZATCA TLV QR string to validate'
+    required: false
+    default: ''
+  uae-trn:
+    description: 'Optional 15-digit UAE FTA TRN (100XXXXXXXXXXXX) to validate'
+    required: false
+    default: ''
+outputs:
+  phase:
+    description: 'Detected ZATCA phase'
+    value: ${{ steps.validate.outputs.phase }}
+  valid:
+    description: 'true if validation passed'
+    value: ${{ steps.validate.outputs.valid }}
+runs:
+  using: 'composite'
+  steps:
+    - id: validate
+      shell: bash
+      run: python3 "${{ github.action_path }}/validate.py" --payload "${{ inputs.payload }}" --uae-trn "${{ inputs.uae-trn }}"

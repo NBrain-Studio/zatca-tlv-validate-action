@@ -1,0 +1,11 @@
+name: Test Action
+on: [push, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          payload: AQ1OQnJhaW4gU3R1ZGlvAg8zMTAxMjIzOTM1MDAwMDMDFDIwMjYtMTItMDZUMDA6MDA6MDBaBAYxMTUuMDAFBTE1LjAw
+          uae-trn: '100452981700003'
